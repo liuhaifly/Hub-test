@@ -1,0 +1,75 @@
+# 核心依赖
+fastapi==0.115.14
+uvicorn==0.34.3
+pydantic==2.10.6
+pydantic-settings==2.10.1
+pydantic[email]==2.10.4
+
+# Web框架
+starlette==0.46.2
+httpx==0.28.1
+requests==2.32.4
+
+# 数据处理
+pandas==2.2.3
+numpy==2.2.6
+
+# AI/ML相关
+langchain==0.3.27
+langchain-community==0.3.27
+langchain-core==0.3.72
+langchain-neo4j==0.5.0
+langchain-openai==0.3.3
+transformers==4.52.4
+
+# 数据库相关
+neo4j==5.28.1
+neo4j-graphrag==1.9.0
+sqlmodel==0.0.22
+SQLAlchemy==2.0.41
+psycopg2-binary==2.9.10
+pymysql==1.1.1
+
+# API相关
+openai==1.93.0
+dashscope==1.24.0
+
+# 文档处理
+PyPDF2==3.0.1
+python-docx==1.1.0
+docx2txt==0.9
+pypdf==5.9.0
+python-pptx==0.6.23
+openpyxl==3.1.5
+# 可选的高级文档处理引擎
+# docling>=2.0.0  # 取消注释以启用Docling引擎
+
+# 文本处理
+jieba==0.42.1
+tiktoken==0.9.0
+sentencepiece==0.2.0
+sqlparse==0.5.3
+
+# 工具库
+python-dotenv==1.0.1
+aiofiles==23.2.1
+asyncio==3.4.3
+typing-extensions==4.14.0
+python-multipart==0.0.12
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+click==8.2.1
+tqdm==4.67.1
+pyyaml==6.0.2
+websockets==14.1
+
+# 缓存和队列
+redis==5.2.1
+celery==5.4.0
+
+# 地址规范化相关依赖
+fuzzywuzzy>=0.18.0
+python-Levenshtein>=0.12.0
+
+# 日志和监控
+loguru==0.7.2

@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:2025.06.2
+    container_name: spirit-graph-neo4j
+    restart: unless-stopped
+    environment:
+      - NEO4J_AUTH=neo4j/jydADMIN@123
+      - NEO4J_PLUGINS=["apoc"]
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.*
+      - NEO4J_dbms_security_procedures_allowlist=apoc.*
+      - NEO4J_dbms_directories_plugins=/plugins
+      - TZ=Asia/Shanghai
+    volumes:
+      - neo4j_data:/data
+      - neo4j_import:/import
+      - neo4j_logs:/logs
+      - neo4j_conf:/var/lib/neo4j/conf
+      - ./plugins:/plugins
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    networks:
+      - spirit-graph-network
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p jydADMIN@123 'RETURN 1'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: spirit-graph-backend
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+      - ./backend/logs:/app/logs
+      - ./backend/input:/app/input
+      - ./backend/cache:/app/cache
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    ports:
+      - "8010:8010"
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    networks:
+      - spirit-graph-network
+    environment:
+      - TZ=Asia/Shanghai
+      - NEO4J_URL=bolt://neo4j:7687
+      - NEO4J_USERNAME=neo4j
+      - NEO4J_PASSWORD=jydADMIN@123
+      - API_HOST=0.0.0.0
+      - API_PORT=8010
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  spirit-graph-network:
+    driver: bridge
+
+volumes:
+  neo4j_data:
+  neo4j_import:
+  neo4j_logs:
+  neo4j_conf: 
